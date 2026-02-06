@@ -1749,7 +1749,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
   - react-native-background-upload (6.6.1):
-    - React
+    - React-Core
   - react-native-image-picker (4.10.0):
     - React-Core
   - React-NativeModulesApple (0.81.5):
@@ -2536,7 +2536,7 @@ SPEC CHECKSUMS:
   React-logger: a913317214a26565cd4c045347edf1bcacb80a3f
   React-Mapbuffer: 94f4264de2cb156960cd82b338a403f4653f2fd9
   React-microtasksnativemodule: 6c4ee39a36958c39c97b074d28f360246a335e84
-  react-native-background-upload: 44606d446d1172412da978767a49b60a3ba4d62f
+  react-native-background-upload: b489f73b068339bac4b38da03aa0ddde76b43915
   react-native-image-picker: 9d387cdb47196817252ded9d0d7216bbaaa33e3d
   React-NativeModulesApple: ebf2ce72b35870036900d6498b33724386540a71
   React-oscompat: eb0626e8ba1a2c61673c991bf9dc21834898475d
@@ -2572,6 +2572,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 728df40394d49f3f471688747cf558158b3a3bd1
 
-PODFILE CHECKSUM: 7499438e423b5e4bd86cd269a2b140596e33d7ff
+PODFILE CHECKSUM: c06be15ac4542932ac5c063be560d12f20f30323
 
 COCOAPODS: 1.16.2

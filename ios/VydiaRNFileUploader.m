@@ -1,5 +1,5 @@
 #import <Foundation/Foundation.h>
-#import <MobileCoreServices/MobileCoreServices.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <React/RCTEventEmitter.h>
 #import <React/RCTBridgeModule.h>
 #import <Photos/Photos.h>
@@ -89,25 +89,24 @@ RCT_EXPORT_METHOD(getFileInfo:(NSString *)path resolve:(RCTPromiseResolveBlock)r
  Borrowed from http://stackoverflow.com/questions/2439020/wheres-the-iphone-mime-type-database
 */
 - (NSString *)guessMIMETypeFromFileName: (NSString *)fileName {
-    CFStringRef UTI = UTTypeCreatePreferredIdentifierForTag(kUTTagClassFilenameExtension, (__bridge CFStringRef)[fileName pathExtension], NULL);
-    CFStringRef MIMEType = UTTypeCopyPreferredTagWithClass(UTI, kUTTagClassMIMEType);
-    
-    if (UTI) {
-        CFRelease(UTI);
-    }
-  
-    if (!MIMEType) {
+    NSString *extension = [fileName pathExtension];
+    if (extension.length == 0) {
         return @"application/octet-stream";
     }
-    return (__bridge NSString *)(MIMEType);
+    UTType *utType = [UTType typeWithFilenameExtension:extension];
+    NSString *mimeType = utType.preferredMIMEType;
+    if (mimeType) {
+        return mimeType;
+    }
+    return @"application/octet-stream";
 }
 
 /*
  Utility method to copy a PHAsset file into a local temp file, which can then be uploaded.
  */
 - (void)copyAssetToFile: (NSString *)assetUrl completionHandler: (void(^)(NSString *__nullable tempFileUrl, NSError *__nullable error))completionHandler {
-    NSURL *url = [NSURL URLWithString:assetUrl];
-    PHAsset *asset = [PHAsset fetchAssetsWithALAssetURLs:@[url] options:nil].lastObject;
+    NSString *localIdentifier = [assetUrl stringByReplacingOccurrencesOfString:@"ph://" withString:@""];
+    PHAsset *asset = [PHAsset fetchAssetsWithLocalIdentifiers:@[localIdentifier] options:nil].firstObject;
     if (!asset) {
         NSMutableDictionary* details = [NSMutableDictionary dictionary];
         [details setValue:@"Asset could not be fetched.  Are you missing permissions?" forKey:NSLocalizedDescriptionKey];
@@ -181,7 +180,7 @@ RCT_EXPORT_METHOD(startUpload:(NSDictionary *)options resolve:(RCTPromiseResolve
 
 
         // asset library files have to be copied over to a temp file.  they can't be uploaded directly
-        if ([fileURI hasPrefix:@"assets-library"]) {
+        if ([fileURI hasPrefix:@"ph://"]) {
             dispatch_group_t group = dispatch_group_create();
             dispatch_group_enter(group);
             [self copyAssetToFile:fileURI completionHandler:^(NSString * _Nullable tempFileUrl, NSError * _Nullable error) {

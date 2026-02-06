@@ -14,5 +14,6 @@ require "json"
    s.source_files = "ios/*.{h,m}"
    s.platform = :ios, "15.5"
 
-   s.dependency "React"
+   s.dependency "React-Core"
+   s.frameworks = "UniformTypeIdentifiers"
  end

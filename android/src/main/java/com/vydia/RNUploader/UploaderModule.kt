@@ -7,7 +7,6 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import android.webkit.MimeTypeMap
-import com.facebook.react.BuildConfig
 import com.facebook.react.bridge.*
 import net.gotev.uploadservice.UploadService
 import net.gotev.uploadservice.UploadServiceConfig.httpStack
@@ -173,7 +172,8 @@ class UploaderModule(val reactContext: ReactApplicationContext) : ReactContextBa
 
     createNotificationChannel()
 
-    initialize(application, notificationChannelID, BuildConfig.DEBUG)
+    val isDebug = (application.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+    initialize(application, notificationChannelID, isDebug)
 
     if(!isGlobalRequestObserver) {
       isGlobalRequestObserver = true
