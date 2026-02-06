@@ -5,14 +5,14 @@ require "json"
 
  Pod::Spec.new do |s|
    s.name = package[:name]
-   s.version = package[:version]
+   s.version = "6.6.1"
    s.license = { type: "MIT" }
    s.homepage = "https://github.com/Vydia/react-native-background-upload"
    s.authors = package[:author]
    s.summary = package[:description]
    s.source = { git: package[:repository][:url] }
    s.source_files = "ios/*.{h,m}"
-   s.platform = :ios, "9.0"
+   s.platform = :ios, "15.5"
 
    s.dependency "React"
  end

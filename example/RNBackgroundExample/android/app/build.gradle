@@ -1,4 +1,7 @@
-apply plugin: "com.android.application"
+plugins {
+    id("com.android.application")
+    id("com.facebook.react")
+}
 
 import com.android.build.OutputFile
 import org.apache.tools.ant.taskdefs.condition.Os
@@ -78,11 +81,15 @@ import org.apache.tools.ant.taskdefs.condition.Os
  * ]
  */
 
+react {
+    autolinkLibrariesWithApp()
+}
+
 project.ext.react = [
     enableHermes: true,  // clean and rebuild if changing
 ]
 
-apply from: "../../node_modules/react-native/react.gradle"
+// apply from: "../../node_modules/react-native/react.gradle"
 
 /**
  * Set this to true to create two separate APKs instead of one:
@@ -130,6 +137,7 @@ def reactNativeArchitectures() {
 }
 
 android {
+    namespace "com.rnbackgroundexample"
     ndkVersion rootProject.ext.ndkVersion
 
     compileSdkVersion rootProject.ext.compileSdkVersion
@@ -317,7 +325,7 @@ task copyDownloadableDepsToLibs(type: Copy) {
     into 'libs'
 }
 
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+// apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
 
 def isNewArchitectureEnabled() {
     // To opt-in for the New Architecture, you can either:
